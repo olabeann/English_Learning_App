@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Learning MVP Demo</title>
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #7b8798;
+      --blue: #3478f6;
+      --green: #1dbf8f;
+      --line: #e7edf5;
+      --soft-blue: #eef5ff;
+      --soft-green: #ecfbf6;
+      --red: #ff5c6c;
+      --yellow: #ffbd3d;
+      --shadow: 0 12px 30px rgba(20, 45, 80, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Pretendard, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: rgba(255,255,255,0.88);
+      border-right: 1px solid var(--line);
+      padding: 28px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 26px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .nav-title {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 20px 10px 8px;
+      font-weight: 700;
+    }
+
+    .nav button {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #526071;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .2s;
+      text-align: left;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    main {
+      padding: 34px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.5px;
+    }
+
+    .topbar p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .device {
+      max-width: 430px;
+      margin: 0 auto;
+      background: #101828;
+      padding: 12px;
+      border-radius: 42px;
+      box-shadow: 0 24px 80px rgba(24, 43, 70, 0.22);
+    }
+
+    .screen {
+      background: var(--bg);
+      min-height: 760px;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .app-header {
+      padding: 26px 22px 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .app-header .hello {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .app-header h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .content {
+      padding: 20px;
+      animation: fade .25s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #3478f6, #1dbf8f);
+      color: white;
+      border: 0;
+    }
+
+    .hero-card p { color: rgba(255,255,255,.82); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.22);
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .stat strong { display: block; font-size: 22px; }
+    .stat span { font-size: 12px; opacity: .82; }
+
+    .quick {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .quick:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .quick .icon { font-size: 22px; margin-bottom: 8px; }
+    .quick strong { display: block; font-size: 14px; }
+    .quick span { color: var(--muted); font-size: 12px; }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: var(--blue);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn.secondary { background: var(--soft-blue); color: var(--blue); }
+    .btn.green { background: var(--green); }
+    .btn.light { background: #fff; color: var(--text); border: 1px solid var(--line); }
+
+    .input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 15px;
+      border-radius: 16px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .chip {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip.active { background: var(--blue); color: white; border-color: var(--blue); }
+    .chip.green { background: var(--soft-green); color: var(--green); border-color: #c9f4e8; }
+    .chip.red { background: #fff0f2; color: var(--red); border-color: #ffd4da; }
+
+    .word-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .word-title h3 { margin: 0; font-size: 30px; }
+    .word-title small { color: var(--muted); }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .list-item:last-child { border-bottom: 0; }
+    .list-item strong { display: block; }
+    .list-item span { color: var(--muted); font-size: 13px; }
+
+    .progress {
+      height: 8px;
+      background: #e8eef7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+    .progress div { height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); border-radius: 999px; }
+
+    .choice {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 16px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: .2s;
+      font-weight: 700;
+    }
+    .choice:hover { border-color: var(--blue); transform: translateX(3px); }
+    .choice.correct { background: var(--soft-green); color: #07805d; border-color: #9ee8d2; }
+    .choice.wrong { background: #fff0f2; color: var(--red); border-color: #ffccd4; }
+
+    .bottom-tabs {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,.95);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 8px 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .bottom-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 6px 0;
+    }
+    .bottom-tabs button.active { color: var(--blue); font-weight: 800; }
+    .bottom-tabs b { display: block; font-size: 18px; margin-bottom: 2px; }
+
+    .admin-layout {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 14px;
+    }
+    th { color: var(--muted); background: #f8fbff; font-size: 12px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+    }
+    .section-title h3 { margin: 0; font-size: 18px; }
+
+    .phone-only-padding { padding-bottom: 86px; }
+
+    @media (max-width: 980px) {
+      .wrap { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; }
+      .nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      main { padding: 20px; }
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside>
+      <div class="logo"><div class="logo-badge">E</div>VocaFlow</div>
+      <div class="nav-title">사용자 앱</div>
+      <div class="nav" id="appNav"></div>
+      <div class="nav-title">관리자</div>
+      <div class="nav" id="adminNav"></div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle">홈 화면</h1>
+          <p id="pageDesc">Flutter 앱 MVP 고도화 데모 화면입니다.</p>
+        </div>
+      </div>
+      <div id="stage"></div>
+    </main>
+  </div>
+
+  <script>
+    const words = [
+      { word: 'abandon', pronunciation: '[əˈbændən]', meaning: '버리다, 포기하다', part: 'verb', level: '심화', synonyms: ['leave', 'quit'], antonyms: ['keep', 'maintain'], status: '학습중', wrong: true },
+      { word: 'brave', pronunciation: '[breɪv]', meaning: '용감한', part: 'adjective', level: '기초', synonyms: ['bold', 'courageous'], antonyms: ['afraid', 'timid'], status: '암기완료', wrong: false },
+      { word: 'focus', pronunciation: '[ˈfoʊkəs]', meaning: '집중하다', part: 'verb/noun', level: '기초', synonyms: ['concentrate', 'center'], antonyms: ['distract', 'scatter'], status: '학습중', wrong: false },
+      { word: 'maintain', pronunciation: '[meɪnˈteɪn]', meaning: '유지하다', part: 'verb', level: '심화', synonyms: ['keep', 'preserve'], antonyms: ['abandon', 'neglect'], status: '오답 포함', wrong: true }
+    ];
+
+    let subscription = 'Free';
+    let selectedAnswer = null;
+
+    const appPages = [
+      ['onboarding', '온보딩', '앱 소개와 시작 흐름'],
+      ['login', '로그인', '소셜/이메일 로그인 화면'],
+      ['home', '홈', '개인화 학습 현황과 빠른 이동'],
+      ['search', '단어 검색', '단어 정보 조회 및 저장'],
+      ['vocabulary', '내 단어장', '저장 단어 관리와 필터'],
+      ['quiz', '퀴즈', '자동 객관식 퀴즈 흐름'],
+      ['result', '퀴즈 결과', '점수와 학습 분석'],
+      ['wrong', '오답노트', '틀린 단어 재학습'],
+      ['subscription', '구독/결제', 'mock 구독 플랜'],
+      ['settings', '알림 설정', '학습 리텐션 설정'],
+      ['mypage', '마이페이지', '프로필과 학습 통계']
+    ];
+
+    const adminPages = [
+      ['adminLogin', '관리자 로그인', '내부 관리자 접근'],
+      ['admin', '관리자 홈', '운영 지표 요약'],
+      ['adminWords', '단어 관리', '단어 데이터 등록/수정'],
+      ['adminUsers', '사용자 관리', '구독/학습량 관리'],
+      ['adminStats', '퀴즈 통계', '오답/평균점수/리텐션']
+    ];
+
+    function setNav(active) {
+      document.getElementById('appNav').innerHTML = appPages.map(p => `<button class="${active===p[0]?'active':''}" onclick="render('${p[0]}')">${icon(p[0])} ${p[1]}</button>`).join('');
+      document.getElementById('adminNav').innerHTML = adminPages.map(p => `<button class="${active===p[0]?'active':''}" onclick="render('${p[0]}')">${icon(p[0])} ${p[1]}</button>`).join('');
+      const page = [...appPages, ...adminPages].find(p => p[0] === active);
+      document.getElementById('pageTitle').textContent = page?.[1] || 'Demo';
+      document.getElementById('pageDesc').textContent = page?.[2] || '';
+    }
+
+    function icon(key) {
+      const map = { onboarding:'✨', login:'🔐', home:'🏠', search:'🔎', vocabulary:'📚', quiz:'📝', result:'🏆', wrong:'📌', subscription:'💎', settings:'⏰', mypage:'👤', adminLogin:'🛡️', admin:'📊', adminWords:'🗂️', adminUsers:'👥', adminStats:'📈' };
+      return `<span>${map[key] || '•'}</span>`;
+    }
+
+    function phone(inner) {
+      return `<div class="device"><div class="screen"><div class="phone-only-padding">${inner}</div>${tabs()}</div></div>`;
+    }
+
+    function header(title, sub='') {
+      return `<div class="app-header"><div class="hello">${sub}</div><h2>${title}</h2></div>`;
+    }
+
+    function tabs() {
+      return `<div class="bottom-tabs">
+        <button onclick="render('home')"><b>🏠</b>홈</button>
+        <button onclick="render('search')"><b>🔎</b>검색</button>
+        <button onclick="render('vocabulary')"><b>📚</b>단어장</button>
+        <button onclick="render('quiz')"><b>📝</b>퀴즈</button>
+        <button onclick="render('mypage')"><b>👤</b>MY</button>
+      </div>`;
+    }
+
+    function render(page='home') {
+      setNav(page);
+      selectedAnswer = null;
+      const stage = document.getElementById('stage');
+      const views = {
+        onboarding, login, home, search, vocabulary, quiz, result, wrong, subscription: subscriptionPage, settings, mypage,
+        adminLogin, admin, adminWords, adminUsers, adminStats
+      };
+      stage.innerHTML = views[page] ? views[page]() : home();
+    }
+
+    function onboarding() {
+      return phone(`${header('매일 10분, 단어가 쌓이는 루틴', 'VocaFlow 시작하기')}
+        <div class="content">
+          <div class="card hero-card">
+            <h2>검색하고, 저장하고,<br/>퀴즈로 오래 기억해요.</h2>
+            <p>단순 단어장이 아니라 반복 학습과 자동 퀴즈로 암기를 도와주는 영어 학습 앱입니다.</p>
+          </div>
+          <div class="grid-2">
+            ${['단어 저장','자동 퀴즈','오답노트','반복 학습'].map((t,i)=>`<div class="quick"><div class="icon">${['📚','📝','📌','🔁'][i]}</div><strong>${t}</strong><span>학습 흐름 최적화</span></div>`).join('')}
+          </div>
+          <button class="btn" style="margin-top:18px" onclick="render('login')">시작하기</button>
+        </div>`);
+    }
+
+    function login() {
+      return phone(`${header('로그인', '나만의 단어장을 시작해보세요')}
+        <div class="content">
+          <div class="card">
+            <input class="input" placeholder="이메일을 입력해주세요" />
+            <input class="input" placeholder="비밀번호" type="password" style="margin-top:10px" />
+            <button class="btn" style="margin-top:14px" onclick="render('home')">이메일로 로그인</button>
+          </div>
+          <div class="grid-1">
+            <button class="btn light">💬 카카오로 계속하기</button><br/><br/>
+            <button class="btn light">G 구글로 계속하기</button><br/><br/>
+            <button class="btn light"> 애플로 계속하기</button>
+          </div>
+        </div>`);
+    }
+
+    function home() {
+      return phone(`${header('안녕하세요, 다빈님 👋', '오늘도 가볍게 10분만')}
+        <div class="content">
+          <div class="card hero-card">
+            <h3>오늘 학습 현황</h3>
+            <div class="grid-3">
+              <div class="stat"><strong>12</strong><span>학습 단어</span></div>
+              <div class="stat"><strong>86%</strong><span>퀴즈 점수</span></div>
+              <div class="stat"><strong>7일</strong><span>연속 학습</span></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="quick" onclick="render('search')"><div class="icon">🔎</div><strong>단어 검색</strong><span>뜻과 예문 확인</span></div>
+            <div class="quick" onclick="render('vocabulary')"><div class="icon">📚</div><strong>내 단어장</strong><span>저장 단어 복습</span></div>
+            <div class="quick" onclick="render('quiz')"><div class="icon">📝</div><strong>퀴즈 시작</strong><span>자동 문제 생성</span></div>
+            <div class="quick" onclick="render('wrong')"><div class="icon">📌</div><strong>오답노트</strong><span>틀린 단어 재학습</span></div>
+          </div>
+          <div class="section-title"><h3>오늘의 추천 단어</h3><span class="chip green">기초</span></div>
+          <div class="card"><div class="word-title"><div><h3>focus</h3><small>[ˈfoʊkəs] · 집중하다</small></div><button class="chip active">저장</button></div><p>Keep your focus on one thing at a time.</p></div>
+          <div class="card"><strong>최근 학습 기록</strong><div class="list-item"><div><strong>abandon</strong><span>동의어 퀴즈 오답</span></div><span class="chip red">복습 필요</span></div></div>
+        </div>`);
+    }
+
+    function search() {
+      return phone(`${header('단어 검색', '검색 후 바로 저장하고 퀴즈로 연결')}
+        <div class="content">
+          <input class="input" value="abandon" />
+          <div class="card" style="margin-top:14px">
+            <div class="word-title"><div><h3>abandon</h3><small>[əˈbændən] · verb · 심화</small></div><span class="chip active">저장됨</span></div>
+            <p><b>뜻</b><br/>버리다, 포기하다</p>
+            <p><b>예문</b><br/>She had to abandon her plan because of the rain.</p>
+            <div class="chip-row"><span class="chip green">동의어 leave</span><span class="chip green">quit</span><span class="chip red">반의어 keep</span><span class="chip red">maintain</span></div>
+            <div class="grid-2"><button class="btn secondary">☆ 즐겨찾기</button><button class="btn" onclick="render('quiz')">이 단어로 퀴즈</button></div>
+          </div>
+        </div>`);
+    }
+
+    function vocabulary() {
+      return phone(`${header('내 단어장', '사용자별 개인 단어장 구조')}
+        <div class="content">
+          <div class="chip-row"><span class="chip active">전체</span><span class="chip">기초</span><span class="chip">심화</span><span class="chip red">오답 단어</span></div>
+          <div class="card">
+            ${words.map(w=>`<div class="list-item"><div><strong>${w.word}</strong><span>${w.meaning} · ${w.level}</span></div><span class="chip ${w.wrong?'red':'green'}">${w.status}</span></div>`).join('')}
+          </div>
+          <button class="btn" onclick="render('quiz')">선택 단어로 퀴즈 시작</button>
+        </div>`);
+    }
+
+    function quiz() {
+      return phone(`${header('자동 퀴즈', '동의어 · 반의어 · 뜻 맞추기')}
+        <div class="content">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px"><span>3 / 10</span><span>남은 문제 7개</span></div>
+            <div class="progress"><div style="width:30%"></div></div>
+            <span class="chip active">동의어 맞추기</span>
+            <h2>abandon의 동의어는?</h2>
+            <p style="color:var(--muted)">저장된 단어 기반으로 자동 생성된 객관식 문제입니다.</p>
+          </div>
+          ${['leave','keep','build','save'].map((c,i)=>`<div class="choice" onclick="answer(this, '${c}')"><b>${String.fromCharCode(65+i)}.</b> ${c}</div>`).join('')}
+          <div id="explain"></div>
+        </div>`);
+    }
+
+    function answer(el, value) {
+      document.querySelectorAll('.choice').forEach(c => c.style.pointerEvents = 'none');
+      if(value === 'leave') {
+        el.classList.add('correct');
+        document.getElementById('explain').innerHTML = `<div class="card"><b>정답이에요! 🎉</b><p>abandon은 leave, quit과 비슷하게 쓰일 수 있어요.</p><button class="btn" onclick="render('result')">결과 보기</button></div>`;
+      } else {
+        el.classList.add('wrong');
+        document.querySelectorAll('.choice')[0].classList.add('correct');
+        document.getElementById('explain').innerHTML = `<div class="card"><b>오답이에요.</b><p>정답은 leave입니다. keep은 반의어에 가까워요.</p><button class="btn" onclick="render('result')">결과 보기</button></div>`;
+      }
+    }
+
+    function result() {
+      return phone(`${header('퀴즈 결과', '오늘 학습 완료 피드백')}
+        <div class="content">
+          <div class="card hero-card" style="text-align:center">
+            <h1 style="font-size:54px;margin:10px 0">86점</h1>
+            <p>10문제 중 8개 정답</p>
+          </div>
+          <div class="grid-2"><div class="card"><strong>맞은 개수</strong><h2>8개</h2></div><div class="card"><strong>틀린 개수</strong><h2>2개</h2></div></div>
+          <div class="card"><strong>학습 분석</strong><p>동의어 문제 정답률이 높고, 반의어 문제에서 오답이 많아요. 오답노트에서 abandon, maintain을 다시 복습해보세요.</p></div>
+          <div class="grid-2"><button class="btn secondary" onclick="render('quiz')">다시 풀기</button><button class="btn" onclick="render('wrong')">오답노트 이동</button></div>
+        </div>`);
+    }
+
+    function wrong() {
+      return phone(`${header('오답노트', '틀린 단어만 다시 학습')}
+        <div class="content">
+          <div class="card">
+            ${words.filter(w=>w.wrong).map(w=>`<div class="list-item"><div><strong>${w.word}</strong><span>${w.meaning}</span></div><span class="chip red">재학습 필요</span></div>`).join('')}
+          </div>
+          <button class="btn" onclick="render('quiz')">오답만 다시 퀴즈</button>
+        </div>`);
+    }
+
+    function subscriptionPage() {
+      return phone(`${header('구독 플랜', `현재 상태: ${subscription}`)}
+        <div class="content">
+          ${[
+            ['무료 플랜','0원','단어 30개 저장 · 일일 퀴즈 5개'],
+            ['월간 구독','4,900원','무제한 단어 저장 · 무제한 퀴즈 · 광고 제거'],
+            ['연간 구독','49,000원','월간 대비 할인 · 고급 단어 · 리텐션 리포트']
+          ].map((p,i)=>`<div class="card"><div class="word-title"><div><h3 style="font-size:22px">${p[0]}</h3><small>${p[2]}</small></div><strong>${p[1]}</strong></div><button class="btn ${i===0?'secondary':'green'}" onclick="subscription='${p[0]}'; render('subscription')">${i===0?'무료로 이용':'구독 시작'}</button></div>`).join('')}
+        </div>`);
+    }
+
+    function settings() {
+      return phone(`${header('알림 설정', '학습 리텐션을 위한 루틴 설계')}
+        <div class="content">
+          <div class="card"><div class="list-item"><div><strong>푸시 알림</strong><span>학습 리마인드 수신</span></div><span class="chip green">ON</span></div><div class="list-item"><div><strong>오전 학습 시간</strong><span>매일 오전 8시</span></div><span>08:00</span></div><div class="list-item"><div><strong>저녁 복습 시간</strong><span>매일 저녁 9시</span></div><span>21:00</span></div></div>
+          <button class="btn">설정 저장</button>
+        </div>`);
+    }
+
+    function mypage() {
+      return phone(`${header('마이페이지', '프로필 · 통계 · 구독 상태')}
+        <div class="content">
+          <div class="card"><div class="word-title"><div><h3 style="font-size:22px">다빈님</h3><small>dabin@example.com</small></div><span class="chip active">${subscription}</span></div></div>
+          <div class="grid-2"><div class="card"><strong>누적 단어</strong><h2>148</h2></div><div class="card"><strong>평균 점수</strong><h2>82%</h2></div></div>
+          <div class="card"><div class="list-item"><strong>구독 상태</strong><span>${subscription}</span></div><div class="list-item"><strong>알림 설정</strong><span>ON</span></div><div class="list-item"><strong>로그아웃</strong><span>→</span></div></div>
+        </div>`);
+    }
+
+    function adminShell(inner) {
+      return `<div class="admin-layout">${inner}</div>`;
+    }
+
+    function adminLogin() {
+      return adminShell(`<div class="card" style="max-width:420px;margin:60px auto"><h2>Admin Login</h2><p style="color:var(--muted)">내부 단어/사용자/퀴즈 통계 관리 화면입니다.</p><input class="input" placeholder="admin@email.com"><input class="input" type="password" placeholder="password" style="margin-top:10px"><button class="btn" style="margin-top:14px" onclick="render('admin')">관리자 로그인</button></div>`);
+    }
+
+    function admin() {
+      return adminShell(`<div class="admin-grid"><div class="card"><strong>전체 사용자</strong><h2>1,248명</h2></div><div class="card"><strong>구독 사용자</strong><h2>312명</h2></div><div class="card"><strong>평균 퀴즈 점수</strong><h2>78%</h2></div></div><div class="card"><h3>운영 요약</h3><p>최근 7일 기준 학습 유지율은 42%이며, 가장 많이 틀린 단어는 abandon, maintain, precise입니다.</p></div>`);
+    }
+
+    function adminWords() {
+      return adminShell(`<div class="section-title"><h3>단어 데이터 관리</h3><button class="btn" style="width:auto">+ 단어 등록</button></div><table><thead><tr><th>단어</th><th>뜻</th><th>레벨</th><th>동의어</th><th>반의어</th><th>관리</th></tr></thead><tbody>${words.map(w=>`<tr><td>${w.word}</td><td>${w.meaning}</td><td>${w.level}</td><td>${w.synonyms.join(', ')}</td><td>${w.antonyms.join(', ')}</td><td>수정</td></tr>`).join('')}</tbody></table>`);
+    }
+
+    function adminUsers() {
+      const users = [['김민지','2026-04-02','월간 구독','148단어','2026-05-06'],['이준호','2026-04-18','Free','36단어','2026-05-05'],['박서연','2026-05-01','연간 구독','82단어','2026-05-06']];
+      return adminShell(`<div class="section-title"><h3>사용자 관리</h3></div><table><thead><tr><th>사용자</th><th>가입일</th><th>구독 여부</th><th>학습량</th><th>최근 접속일</th></tr></thead><tbody>${users.map(u=>`<tr>${u.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+    }
+
+    function adminStats() {
+      return adminShell(`<div class="admin-grid"><div class="card"><strong>가장 많이 틀린 단어</strong><h2>abandon</h2></div><div class="card"><strong>퀴즈 평균 점수</strong><h2>78%</h2></div><div class="card"><strong>7일 유지율</strong><h2>42%</h2></div></div><table><thead><tr><th>단어</th><th>오답 수</th><th>주요 문제 유형</th><th>개선 액션</th></tr></thead><tbody><tr><td>abandon</td><td>128</td><td>반의어</td><td>예문 강화</td></tr><tr><td>maintain</td><td>94</td><td>뜻 맞추기</td><td>기초 퀴즈 추가</td></tr><tr><td>precise</td><td>76</td><td>동의어</td><td>동의어 데이터 보강</td></tr></tbody></table>`);
+    }
+
+    render('home');
+  </script>
+</body>
+</html>
